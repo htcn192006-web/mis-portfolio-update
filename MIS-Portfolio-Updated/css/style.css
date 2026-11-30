@@ -1,0 +1,1375 @@
+/* =============================================================
+   MIS PORTFOLIO – BENTO GRID + DARK MODE
+   Huynh Thi Cong Nuong
+   -------------------------------------------------------------
+   1. Variables          7. Education / Certificates
+   2. Reset & Base       8. Skills (bento)
+   3. Layout & Buttons   9. Projects
+   4. Header            10. Resume
+   5. Hero              11. Contact & Form
+   6. About (bento)     12. Footer
+                        13. Responsive
+   ============================================================= */
+
+
+/* ============ 1. VARIABLES ============ */
+:root {
+    /* Màu chủ đạo */
+    --primary-color: #3B82F6;          /* Electric Blue */
+    --primary-strong: #2563EB;
+    --accent-color: #6366F1;           /* Indigo */
+    --secondary-color: #22D3EE;        /* Cyan */
+    --link-color: #93C5FD;
+
+    /* Nền & bề mặt */
+    --background-color: #09090B;
+    --background-alt: #0B0F19;
+    --surface-color: rgba(255, 255, 255, 0.04);
+    --surface-strong: rgba(255, 255, 255, 0.07);
+    --border-color: rgba(255, 255, 255, 0.10);
+    --border-hover: rgba(99, 102, 241, 0.55);
+
+    /* Chữ */
+    --text-color: #E5E7EB;
+    --muted-color: #9CA3AF;
+    --white-color: #FFFFFF;
+    --success-color: #34D399;
+
+    /* Bo góc */
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --radius-pill: 999px;
+
+    /* Khoảng cách đồng nhất */
+    --section-space: 80px;
+    --card-padding: 28px;
+    --card-gap: 20px;
+
+    /* Hiệu ứng */
+    --glow-indigo: 0 0 0 1px rgba(99, 102, 241, 0.25), 0 12px 40px rgba(99, 102, 241, 0.18);
+    --glow-cyan: 0 0 0 1px rgba(34, 211, 238, 0.25), 0 12px 40px rgba(34, 211, 238, 0.12);
+
+    /* Font */
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+    /* Khoảng bù khi nhảy tới #anchor (do header dính trên cùng) */
+    --anchor-offset: 100px;
+}
+
+
+/* ============ 2. RESET & BASE ============ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    background-image:
+        radial-gradient(60rem 40rem at 85% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+        radial-gradient(50rem 35rem at -10% 25%, rgba(34, 211, 238, 0.07), transparent 60%);
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, p, ul {
+    margin: 0;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--white-color);
+    line-height: 1.25;
+}
+
+p {
+    color: var(--muted-color);
+}
+
+p + p {
+    margin-top: 14px;
+}
+
+strong {
+    color: var(--white-color);
+    font-weight: 600;
+}
+
+em {
+    color: var(--text-color);
+}
+
+small {
+    font-size: 0.85rem;
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+    transition: color 0.25s, background-color 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+img,
+object {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+    object-fit: cover;
+}
+
+::selection {
+    background: rgba(99, 102, 241, 0.45);
+    color: var(--white-color);
+}
+
+:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* Skip link (hỗ trợ bàn phím) */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 1000;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-strong);
+    color: var(--white-color);
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    top: 12px;
+    color: var(--white-color);
+}
+
+
+/* ============ 3. LAYOUT & BUTTONS ============ */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+main {
+    display: block;
+}
+
+main > section,
+footer {
+    width: 90%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+main > section {
+    margin-top: var(--section-space);
+    scroll-margin-top: var(--anchor-offset);
+}
+
+/* Nhãn số thứ tự (01, 02, ...) và tiêu đề section */
+main > section:not(.hero) > p:first-child {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--secondary-color);
+    margin: 0 0 -8px;
+}
+
+main > section:not(.hero) > h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+}
+
+/* Section dạng lưới Bento 12 cột */
+#about,
+#education,
+#skills,
+#projects,
+#certificates,
+#contact {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--card-gap);
+}
+
+#about > p:first-child,
+#about > h2,
+#education > p:first-child,
+#education > h2,
+#skills > p:first-child,
+#skills > h2,
+#projects > p:first-child,
+#projects > h2,
+#certificates > p:first-child,
+#certificates > h2,
+#contact > p:first-child,
+#contact > h2 {
+    grid-column: 1 / -1;
+}
+
+/* Thẻ (card) dùng chung */
+.about-intro,
+.learning-philosophy,
+.goal-card,
+.skill-card,
+.education-card,
+.project-card,
+.certificate-card,
+.contact-list,
+#contact form,
+#resume {
+    position: relative;
+    min-width: 0;
+    padding: var(--card-padding);
+    background: linear-gradient(180deg, var(--surface-strong), var(--surface-color));
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Hiệu ứng hover: thẻ nhích lên nhẹ + viền phát sáng */
+.about-intro:hover,
+.goal-card:hover,
+.skill-card:hover,
+.education-card:hover,
+.project-card:hover,
+.certificate-card:hover,
+.contact-list:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-hover);
+    box-shadow: 0 14px 40px rgba(99, 102, 241, 0.14);
+}
+
+/* Tiêu đề trong thẻ */
+.about-intro h3,
+.learning-goals h3,
+.learning-philosophy h3,
+.skill-card h3,
+.education-card h3,
+.project-card > h3,
+.certificate-card h3,
+#contact form h3 {
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+}
+
+/* Nút bấm dùng chung */
+.btn-cv,
+.hero > a,
+#resume > a,
+.project-section > a,
+#contact button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;                 /* đủ lớn để chạm trên mobile */
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--white-color);
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-cv:hover,
+.hero > a:hover,
+#resume > a:hover,
+.project-section > a:hover,
+#contact button:hover {
+    color: var(--white-color);
+    border-color: var(--secondary-color);
+    background: rgba(34, 211, 238, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Nút chính (gradient + glow) */
+.btn-cv,
+.hero > a:first-of-type,
+#resume > a:first-of-type,
+#contact button {
+    background: linear-gradient(135deg, var(--primary-strong), #4F46E5);
+    border-color: transparent;
+    box-shadow: 0 6px 24px rgba(79, 70, 229, 0.35);
+}
+
+.btn-cv:hover,
+.hero > a:first-of-type:hover,
+#resume > a:first-of-type:hover,
+#contact button:hover {
+    background: linear-gradient(135deg, #3B82F6, #6366F1);
+    border-color: transparent;
+    box-shadow: 0 10px 32px rgba(99, 102, 241, 0.5);
+}
+
+
+/* ============ 4. HEADER ============ */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 9, 11, 0.72);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 0;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--white-color);
+    white-space: nowrap;
+}
+
+.logo::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.7);
+}
+
+.logo:hover {
+    color: var(--white-color);
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.navigation a {
+    padding: 8px 14px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--muted-color);
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+}
+
+.navigation a:hover {
+    color: var(--white-color);
+    background: var(--surface-strong);
+}
+
+.btn-cv {
+    min-height: 40px;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+
+/* ============ 5. HERO ============ */
+.hero {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 40px;
+    padding: 80px 56px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 88% 0%, rgba(99, 102, 241, 0.38), transparent 52%),
+        radial-gradient(circle at 0% 100%, rgba(34, 211, 238, 0.16), transparent 48%),
+        var(--background-alt);
+    border: 1px solid var(--border-color);
+    border-radius: 32px;
+    box-shadow: var(--glow-indigo);
+}
+
+/* Lưới kỹ thuật mờ làm nền */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%);
+    mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Quầng sáng (glow orb) */
+.hero::after {
+    content: "";
+    position: absolute;
+    top: -120px;
+    right: -100px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.22), transparent 65%);
+    filter: blur(20px);
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 100%;
+}
+
+.hero > a {
+    flex: 0 0 auto;
+    margin-top: 12px;
+}
+
+.hero > p:first-child {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: var(--secondary-color);
+}
+
+.hero h1 {
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    background: linear-gradient(135deg, #FFFFFF 25%, #93C5FD 60%, #22D3EE 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.hero h2 {
+    max-width: 38ch;
+    font-size: clamp(1.05rem, 2vw, 1.45rem);
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.hero p {
+    max-width: 62ch;
+}
+
+.hero p + p {
+    margin-top: 0;
+}
+
+/* Nhãn trạng thái "Open to ..." */
+.hero .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    max-width: 100%;
+    margin-top: 10px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    border-radius: var(--radius-pill);
+}
+
+.hero .availability::before {
+    content: "";
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success-color);
+    box-shadow: 0 0 10px var(--success-color);
+}
+
+
+/* ============ 6. ABOUT (BENTO) ============ */
+.about-intro {
+    grid-column: span 8;
+}
+
+.about-intro p {
+    color: var(--text-color);
+}
+
+.about-intro p + p {
+    margin-top: 16px;
+}
+
+/* Ô nhấn mạnh (glow) */
+.learning-philosophy {
+    grid-column: span 4;
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.38), transparent 60%),
+        radial-gradient(circle at 0% 100%, rgba(34, 211, 238, 0.18), transparent 60%),
+        var(--background-alt);
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: var(--glow-indigo);
+}
+
+.learning-philosophy h3 {
+    color: var(--secondary-color);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.learning-philosophy p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--white-color);
+}
+
+/* Khối Learning Goals: lưới con bên trong */
+.learning-goals {
+    grid-column: 1 / -1;
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--card-gap);
+}
+
+.learning-goals > h3,
+.learning-goals > p {
+    grid-column: 1 / -1;
+}
+
+.learning-goals > h3 {
+    margin: 12px 0 0;
+    font-size: 1.5rem;
+}
+
+.learning-goals > p {
+    margin-top: -8px;
+}
+
+.goal-card {
+    grid-column: span 2;
+}
+
+.goal-card:nth-of-type(4),
+.goal-card:nth-of-type(5) {
+    grid-column: span 3;
+}
+
+.goal-card h4 {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+    color: var(--white-color);
+}
+
+.goal-card:nth-of-type(1) h4,
+.goal-card:nth-of-type(3) h4,
+.goal-card:nth-of-type(5) h4 {
+    color: var(--link-color);
+}
+
+.goal-card:nth-of-type(2) h4,
+.goal-card:nth-of-type(4) h4 {
+    color: var(--secondary-color);
+}
+
+
+/* ============ 7. EDUCATION / CERTIFICATES ============ */
+.education-card {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+}
+
+.education-card h3 {
+    grid-column: 1;
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+}
+
+.education-card > p {
+    grid-column: 1;
+    margin: 0;
+}
+
+.education-card > h4,
+.education-card > ul {
+    grid-column: 2;
+}
+
+.education-card > h4 {
+    grid-row: 1;
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+}
+
+.education-card > ul {
+    grid-row: 2 / span 3;
+}
+
+.certificate-card {
+    grid-column: span 6;
+}
+
+.certificate-card:nth-of-type(1) {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(34, 211, 238, 0.16), transparent 55%),
+        linear-gradient(180deg, var(--surface-strong), var(--surface-color));
+}
+
+.certificate-card:nth-of-type(2) {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.22), transparent 55%),
+        linear-gradient(180deg, var(--surface-strong), var(--surface-color));
+}
+
+.certificate-card h3 {
+    margin-bottom: 10px;
+}
+
+
+/* ============ 8. SKILLS (BENTO) ============ */
+.skill-card {
+    grid-column: span 3;
+}
+
+.skill-card:nth-of-type(2) {
+    grid-column: span 6;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.3), transparent 55%),
+        linear-gradient(180deg, var(--surface-strong), var(--surface-color));
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow: var(--glow-indigo);
+}
+
+.skill-card:nth-of-type(4),
+.skill-card:nth-of-type(5) {
+    grid-column: span 6;
+}
+
+.skill-card:nth-of-type(4) {
+    background:
+        radial-gradient(circle at 0% 0%, rgba(34, 211, 238, 0.14), transparent 55%),
+        linear-gradient(180deg, var(--surface-strong), var(--surface-color));
+}
+
+/* Danh sách dạng "chip" */
+.skill-card ul,
+.education-card ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.skill-card li,
+.education-card li {
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    transition: border-color 0.25s, color 0.25s, background-color 0.25s;
+}
+
+.skill-card li:hover,
+.education-card li:hover {
+    color: var(--white-color);
+    border-color: var(--secondary-color);
+    background: rgba(34, 211, 238, 0.08);
+}
+
+
+/* ============ 9. PROJECTS ============ */
+.project-card {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--card-gap);
+    padding: 36px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.22), transparent 45%),
+        radial-gradient(circle at 0% 100%, rgba(34, 211, 238, 0.1), transparent 45%),
+        linear-gradient(180deg, var(--surface-strong), var(--surface-color));
+}
+
+.project-card > h3 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    letter-spacing: -0.02em;
+}
+
+/* Thông tin nhanh (loại dự án, môn học, ...) */
+.project-card .project-meta {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.project-card .project-meta li {
+    padding: 6px 16px;
+    font-size: 0.88rem;
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+}
+
+.project-card .project-meta strong {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+/* Các ô nội dung nhỏ bên trong project */
+.project-section {
+    grid-column: span 6;
+    min-width: 0;
+    padding: 24px;
+    background: rgba(9, 9, 11, 0.55);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    transition: border-color 0.3s;
+}
+
+.project-section:hover {
+    border-color: var(--border-hover);
+}
+
+.project-section:nth-of-type(5) {
+    grid-column: span 8;
+}
+
+.project-section:nth-of-type(6) {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(34, 211, 238, 0.16), transparent 60%),
+        rgba(9, 9, 11, 0.55);
+}
+
+.project-section:nth-of-type(6) > a {
+    margin-top: auto;
+}
+
+.project-section > h4 {
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+}
+
+.project-section > h5 {
+    margin: 18px 0 6px;
+    font-size: 1rem;
+    color: var(--white-color);
+}
+
+.project-section > h4 + h5 {
+    margin-top: 0;
+}
+
+.project-section ul {
+    padding-left: 20px;
+    color: var(--muted-color);
+}
+
+.project-section li {
+    margin-top: 6px;
+}
+
+.project-section li::marker {
+    color: var(--primary-color);
+}
+
+.project-section p {
+    font-size: 0.95rem;
+}
+
+.project-section > a {
+    margin-top: 16px;
+}
+
+
+/* ============ 10. RESUME ============ */
+#resume {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding: 44px;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.3), transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(34, 211, 238, 0.14), transparent 50%),
+        var(--background-alt);
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow: var(--glow-indigo);
+}
+
+#resume > p:first-child,
+#resume > h2,
+#resume > p:nth-of-type(2),
+#resume > p:last-of-type,
+#resume > object {
+    flex: 0 0 100%;
+}
+
+#resume > p:first-child {
+    margin: 0;
+}
+
+#resume > h2 {
+    margin: 0;
+}
+
+#resume > p:nth-of-type(2) {
+    max-width: 60ch;
+    margin: 0 0 6px;
+}
+
+#resume > p:last-of-type {
+    margin: 0;
+}
+
+#resume small {
+    color: var(--muted-color);
+}
+
+#resume > object {
+    width: 100%;
+    height: 600px;
+    margin-top: 10px;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+
+/* ============ 11. CONTACT & FORM ============ */
+#contact > p:nth-of-type(2) {
+    grid-column: span 6;
+    grid-row: 3;
+    max-width: 60ch;
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.contact-list {
+    grid-column: span 6;
+    grid-row: 4;
+    padding: 12px 28px;
+    list-style: none;
+    align-self: start;
+}
+
+.contact-list li {
+    padding: 16px 0;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+}
+
+.contact-list li + li {
+    border-top: 1px solid var(--border-color);
+}
+
+.contact-list strong {
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+}
+
+#contact form {
+    grid-column: span 6;
+    grid-row: 3 / span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.28), transparent 55%),
+        linear-gradient(180deg, var(--surface-strong), var(--surface-color));
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow: var(--glow-indigo);
+}
+
+#contact form h3 {
+    margin-bottom: 10px;
+}
+
+#contact label {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--muted-color);
+}
+
+#contact input,
+#contact textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 1rem;              /* 16px: tránh iOS tự phóng to khi nhập */
+    color: var(--white-color);
+    background: rgba(9, 9, 11, 0.7);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+#contact textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+#contact input:hover,
+#contact textarea:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+#contact input:focus,
+#contact textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+}
+
+#contact button {
+    align-self: flex-start;
+    margin-top: 18px;
+}
+
+
+/* ============ 12. FOOTER ============ */
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: var(--section-space);
+    padding: 32px 0 40px;
+    border-top: 1px solid var(--border-color);
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+}
+
+footer nav a {
+    font-size: 0.9rem;
+    color: var(--muted-color);
+}
+
+footer nav a:hover {
+    color: var(--secondary-color);
+}
+
+footer > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--white-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+}
+
+footer > a:hover {
+    color: var(--white-color);
+    border-color: var(--secondary-color);
+    background: rgba(34, 211, 238, 0.08);
+}
+
+
+/* ============ 13. RESPONSIVE ============ */
+
+/* ----- Laptop nhỏ: header chia 2 hàng, nav cuộn ngang ----- */
+@media (max-width: 1100px) {
+    :root {
+        --anchor-offset: 130px;
+    }
+
+    .header .container {
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        padding: 12px 0;
+    }
+
+    .logo {
+        order: 1;
+    }
+
+    .btn-cv {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .navigation {
+        order: 3;
+        flex: 0 0 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .navigation::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* ----- Tablet (≤ 1023px) ----- */
+@media (max-width: 1023px) {
+    :root {
+        --section-space: 70px;
+    }
+
+    .hero {
+        padding: 64px 40px;
+    }
+
+    .about-intro,
+    .learning-philosophy {
+        grid-column: 1 / -1;
+        order: 0;
+    }
+
+    .learning-goals {
+        order: 0;
+    }
+
+    .goal-card,
+    .goal-card:nth-of-type(4),
+    .goal-card:nth-of-type(5) {
+        grid-column: span 3;
+    }
+
+    .goal-card:nth-of-type(5) {
+        grid-column: 1 / -1;
+    }
+
+    .skill-card,
+    .skill-card:nth-of-type(2),
+    .skill-card:nth-of-type(4),
+    .skill-card:nth-of-type(5) {
+        grid-column: span 6;
+    }
+
+    .skill-card:nth-of-type(2) {
+        grid-column: 1 / -1;
+    }
+
+    .project-section,
+    .project-section:nth-of-type(5),
+    .project-section:nth-of-type(6) {
+        grid-column: span 6;
+    }
+
+    .project-section:nth-of-type(5) {
+        grid-column: 1 / -1;
+    }
+
+    .education-card {
+        grid-template-columns: 1fr;
+    }
+
+    .education-card h3,
+    .education-card > p,
+    .education-card > h4,
+    .education-card > ul {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .education-card > h4 {
+        margin-top: 20px;
+    }
+
+    #contact > p:nth-of-type(2),
+    .contact-list,
+    #contact form {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    #resume > object {
+        height: 480px;
+    }
+}
+
+/* ----- Mobile (≤ 767px) ----- */
+@media (max-width: 767px) {
+    :root {
+        --section-space: 56px;
+        --card-padding: 22px;
+        --card-gap: 16px;
+        --anchor-offset: 124px;
+    }
+
+    .hero {
+        margin-top: 24px;
+        padding: 44px 24px;
+        border-radius: 24px;
+    }
+
+    .hero > a {
+        flex: 1 1 100%;
+    }
+
+    .about-intro,
+    .learning-philosophy,
+    .goal-card,
+    .goal-card:nth-of-type(4),
+    .goal-card:nth-of-type(5),
+    .skill-card,
+    .skill-card:nth-of-type(2),
+    .skill-card:nth-of-type(4),
+    .skill-card:nth-of-type(5),
+    .certificate-card {
+        grid-column: 1 / -1;
+    }
+
+    .learning-goals {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        padding: 20px;
+    }
+
+    .project-section,
+    .project-section:nth-of-type(5),
+    .project-section:nth-of-type(6) {
+        grid-column: 1 / -1;
+        padding: 20px;
+    }
+
+    .project-section:nth-of-type(6) > a {
+        width: 100%;
+    }
+
+    #resume {
+        padding: 28px 22px;
+    }
+
+    #resume > a {
+        flex: 1 1 100%;
+    }
+
+    #resume > object {
+        height: 380px;
+    }
+
+    #contact button {
+        align-self: stretch;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ----- Mobile nhỏ (≤ 600px) ----- */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero h2 {
+        font-size: 1.05rem;
+    }
+
+    .logo {
+        font-size: 1rem;
+    }
+
+    .btn-cv {
+        padding: 8px 16px;
+    }
+}
+
+/* ----- Màn hình rất nhỏ (≤ 360px, ví dụ 320px) ----- */
+@media (max-width: 360px) {
+    .hero {
+        padding: 36px 18px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .project-card .project-meta li,
+    .skill-card li,
+    .education-card li {
+        font-size: 0.82rem;
+    }
+
+    #resume > object {
+        height: 320px;
+    }
+}
+
+/* ----- Tôn trọng người dùng tắt hiệu ứng chuyển động ----- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .about-intro:hover,
+    .goal-card:hover,
+    .skill-card:hover,
+    .education-card:hover,
+    .project-card:hover,
+    .certificate-card:hover,
+    .contact-list:hover,
+    .btn-cv:hover,
+    .hero > a:hover,
+    #resume > a:hover,
+    .project-section > a:hover,
+    #contact button:hover {
+        transform: none;
+    }
+}
+
+
+/* ============ 15. COMPLETION & ACCESSIBILITY FIXES ============ */
+.cv-preview {
+    flex: 0 0 100%;
+    padding: 22px;
+    color: var(--muted-color);
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.cv-preview code {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 9px;
+    color: var(--secondary-color);
+    background: rgba(34, 211, 238, 0.08);
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+}
+
+.cv-preview iframe {
+    display: block;
+    width: 100%;
+    min-height: 620px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: #fff;
+}
+
+.noscript-note {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 12px 16px;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+.navigation a[aria-current="location"] {
+    color: var(--white-color);
+    background: var(--surface-strong);
+}
+
+a[aria-disabled="true"] {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+    .header .container {
+        align-items: center;
+    }
+    .header .navigation {
+        flex-basis: 100%;
+    }
+    .cv-preview iframe {
+        min-height: 420px;
+    }
+}

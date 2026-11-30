@@ -1,0 +1,207 @@
+/* =============================================================
+   14. JAVASCRIPT ENHANCEMENTS
+   Dán khối này vào CUỐI file style.css (sau mục 13. Responsive)
+   ============================================================= */
+
+/* Thuộc tính hidden luôn thắng display: grid/flex của thẻ (dùng cho bộ lọc dự án) */
+[hidden] {
+    display: none !important;
+}
+
+/* ----- Header: đổ bóng khi đã cuộn ----- */
+.header {
+    transition: box-shadow 0.3s;
+}
+
+.header.is-scrolled {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ----- Mục menu đang xem (scrollspy) ----- */
+.navigation a.is-active {
+    color: var(--white-color);
+    background: var(--surface-strong);
+}
+
+/* ----- Nút menu mobile (JS tạo ra) ----- */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.25s, background-color 0.25s;
+}
+
+.menu-toggle:hover {
+    border-color: var(--secondary-color);
+    background: rgba(34, 211, 238, 0.08);
+}
+
+.menu-toggle__bar {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--white-color);
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 767px) {
+    :root {
+        --anchor-offset: 90px;   /* header chỉ còn 1 hàng */
+    }
+
+    .js .menu-toggle {
+        display: flex;
+        order: 2;
+    }
+
+    /* Menu thu gọn thành danh sách dọc, chỉ hiện khi bấm nút */
+    .js .navigation {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        overflow: visible;
+        padding: 8px 0 4px;
+    }
+
+    .js .navigation.is-open {
+        display: flex;
+    }
+
+    .js .navigation a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+    }
+}
+
+/* Màn hình rất nhỏ: nhường chỗ cho nút menu (CV vẫn có ở Hero, Resume, Footer) */
+@media (max-width: 480px) {
+    .js .header .btn-cv {
+        display: none;
+    }
+
+    .js .menu-toggle {
+        margin-left: auto;
+    }
+}
+
+/* ----- Nút Back to Top (JS tạo ra) ----- */
+.back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    color: var(--white-color);
+    background: linear-gradient(135deg, var(--primary-strong), #4F46E5);
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 6px 24px rgba(79, 70, 229, 0.45);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    box-shadow: 0 10px 32px rgba(99, 102, 241, 0.6);
+}
+
+/* ----- Thông báo nhỏ (toast) ----- */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 1100;
+    max-width: calc(100% - 32px);
+    padding: 12px 20px;
+    font-size: 0.92rem;
+    color: var(--white-color);
+    text-align: center;
+    background: var(--background-alt);
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius-md);
+    box-shadow: var(--glow-indigo);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 12px);
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+}
+
+.toast.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* ----- Hiệu ứng hiện dần khi cuộn ----- */
+/* Selector dài hơn để thắng #contact form và #resume (có ID) */
+.js .reveal,
+.js #contact form.reveal,
+.js #resume.reveal {
+    opacity: 0;
+    translate: 0 24px;
+    transition: opacity 0.6s ease, translate 0.6s ease;
+}
+
+.js .reveal.is-visible,
+.js #contact form.reveal.is-visible,
+.js #resume.reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* ----- Nút lọc dự án (dùng khi có nhiều dự án) ----- */
+[data-filter].is-active {
+    color: var(--white-color);
+    border-color: var(--secondary-color);
+    background: rgba(34, 211, 238, 0.1);
+}
+
+/* ----- Tôn trọng người dùng tắt chuyển động ----- */
+@media (prefers-reduced-motion: reduce) {
+    .header,
+    .menu-toggle,
+    .menu-toggle__bar,
+    .back-to-top,
+    .toast {
+        transition: none !important;
+    }
+}
